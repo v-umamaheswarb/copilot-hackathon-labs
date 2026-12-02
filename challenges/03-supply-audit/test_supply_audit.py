@@ -2,10 +2,17 @@ import unittest
 from io import StringIO
 from pathlib import Path
 
-from supply_audit import audit_supplies
+from supply_audit import audit_supplies, stock_variance
 
 
 class SupplyAuditTests(unittest.TestCase):
+    def test_variance_includes_missing_and_unplanned_stock_but_not_matches(self):
+        self.assertEqual(
+            stock_variance({"badge": 2, "lanyard": 12, "wristband": 6},
+                           {"badge": 5, "lanyard": 12, "pen": 4}),
+            {"badge": -3, "pen": -4, "wristband": 6},
+        )
+
     def test_clean_deliveries_are_combined(self):
         source = StringIO("item,quantity\nbadge,2\nbadge,3\n")
         self.assertEqual(

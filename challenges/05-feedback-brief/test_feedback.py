@@ -19,6 +19,23 @@ def run_cli(input_path: Path, *args: str) -> subprocess.CompletedProcess[str]:
 
 
 class FeedbackTests(unittest.TestCase):
+    def test_threshold_applies_to_the_selected_audience_only(self):
+        result = run_cli(LAB / "feedback.json", "--audience", "first-time", "--min-responses", "2")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), [
+            {"session": "Lightning Talks", "responses": 2, "positive": 1},
+        ])
+
+    def test_filter_cannot_hide_an_invalid_audience(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "ratings.json"
+            source.write_text('[{"session":"Lab","rating":4,"audience":"visitor"}]', encoding="utf-8")
+            result = run_cli(source, "--audience", "returning")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("audience", result.stderr.lower())
+        self.assertNotIn("Traceback", result.stderr)
+
     def test_report_groups_names_counts_positive_responses_and_sorts(self):
         result = run_cli(LAB / "feedback.json")
         self.assertEqual(result.returncode, 0, result.stderr)

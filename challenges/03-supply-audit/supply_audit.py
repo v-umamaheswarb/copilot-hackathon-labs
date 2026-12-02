@@ -13,3 +13,8 @@ def audit_supplies(source: TextIO) -> Audit:
         item = row["item"]
         totals[item] = totals.get(item, 0) + int(row["quantity"])
     return {"totals": totals, "rejected_rows": []}
+
+
+def stock_variance(totals: dict[str, int], plan: dict[str, int]) -> dict[str, int]:
+    """Report nonzero differences: received minus planned."""
+    raise NotImplementedError("Compare the audited totals with the packing plan")

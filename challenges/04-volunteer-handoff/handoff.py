@@ -7,6 +7,7 @@ class Station:
     volunteers: int
     required_volunteers: int
     supplies_ready: bool
+    pickup_from: str | None = None
 
 
 def render_board(stations: list[Station]) -> str:

@@ -4,6 +4,14 @@ from waitlist import Signup, allocate_seats
 
 
 class WaitlistTests(unittest.TestCase):
+    def test_withdrawals_remove_people_from_both_lists_before_refill(self):
+        signups = [Signup("sol"), Signup("kim", True), Signup("val", True),
+                   Signup("uma"), Signup("sol", True), Signup("teo")]
+        self.assertEqual(
+            allocate_seats(signups, 2, ("kim", "uma", "kim", "absent")),
+            {"confirmed": ["val", "sol"], "waitlisted": ["teo"]},
+        )
+
     def test_regular_signups_follow_arrival_order(self):
         signups = [Signup("lee"), Signup("robin")]
         self.assertEqual(
