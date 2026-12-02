@@ -1,0 +1,8 @@
+def summarize_scans(scans: list[str], roster: set[str]) -> dict[str, int]:
+    totals = {"admitted": 0, "duplicate": 0, "unknown": 0}
+    for scan in scans:
+        if scan in roster:
+            totals["admitted"] += 1
+        else:
+            totals["unknown"] += 1
+    return totals
